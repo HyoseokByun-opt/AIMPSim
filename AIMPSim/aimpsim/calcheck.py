@@ -292,14 +292,25 @@ def precheck(form, cal, asked, lang="en"):
 
 def _fem_thermal(form):
     """Whether MPSim solves this case's thermal conductivity on the body-fitted tetrahedral FEM (its default since
-    5.12.0; voxels for what the mesh cannot carry, or when the case asks for them)."""
+    5.12.0; voxels for what the mesh cannot carry, or when the case asks for them) with the particles a resin film
+    apart - where the RVE comes out below the mean field. A conductive filler (metal, carbon) touches there as in a
+    cured composite (MPSim 5.13.0, guide 8.10) and its network conducts above the mean field: not this case."""
     mp = _mp()
     if mp is None:
         return False
     CA, _DOE, S = mp
     try:
         from mpsim import pipeline as PL
-        return PL.thermal_backend(S.normalize(CA.fill_props(form)), "puma").partition("+")[0] == "tet"
+        spec = S.normalize(CA.fill_props(form))
+        if PL.thermal_backend(spec, "puma").partition("+")[0] != "tet":
+            return False
+        sig_of = getattr(PL, "_sigma_of_labels", None)
+        if sig_of is not None:
+            sig = sig_of(spec["labels"])
+            floor = float(getattr(PL, "CONDUCTOR_SIGMA", 1e2))
+            if any(t["kind"] == "core" and v >= max(1e3 * sig[0], floor) for t, v in zip(spec["labels"][1:], sig[1:])):
+                return False
+        return True
     except Exception:                                                # noqa: BLE001
         return False
 

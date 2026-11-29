@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.11-8250df" alt="version 0.3.11">
-  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.12.0-0b62c4" alt="MPSim 5.12.0 inside"></a>
+  <img src="https://img.shields.io/badge/version-0.3.12-8250df" alt="version 0.3.12">
+  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.13.0-0b62c4" alt="MPSim 5.13.0 inside"></a>
   <img src="https://img.shields.io/badge/local%20model-Qwen3.5--2B%20%C2%B7%20offline-6e40c9" alt="local model Qwen3.5-2B, offline">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-555555" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/license-MIT-2da44e" alt="MIT licence">
@@ -319,11 +319,12 @@ a value to be met (1 W/m·K) ends at 0.993 W/m·K true.
   CTE, Maxwell Garnett for the permittivity, Mori-Tanaka for the modulus) does for them what the effective-medium
   preview does for k: before the run it checks the request's own set and sets the run's range to hold the estimate;
   after a run, corrected by the RVE, it chooses the next set and range directly. Example: "에폭시+실리카 50vol% CTE
-  측정값 21.1 ppm/K, 60vol%에서 12.0 ppm/K. 실리카 CTE 보정" - the silica's own CTE would have to be far from its
-  library value, and no set reproduces both contents on Kerner's form (the RVE's CTE falls more steeply with the
-  content: its touching particles hold each other), so the silica's CTE runs as asked; on the RVE it stays 13 %
-  short at 50 vol% even at 1 ppm/K. Corrected by that result, the closed form points to the resin's CTE, which finds
-  70.0 ppm/K in the second round (391 s for both; the data are the RVE's own at epoxy CTE 70 ppm/K). For an
+  측정값 26.8 ppm/K, 60vol%에서 17.8 ppm/K. 실리카 CTE 보정" - the silica's own CTE would have to be far from its
+  library value to reach the data on Kerner's form, while the resin's CTE reaches both contents within 10 % (about
+  59 ppm/K), so the resin's CTE is recommended and runs at once; the RVE on the tetrahedral FEM finds 70.0 ppm/K in
+  one round, both contents within 0.2 % (1,375 s; the data are the RVE's own at epoxy CTE 70 ppm/K). With MPSim 5.12
+  the CTE was solved on voxel elements, whose touching particles hold each other as a skeleton: the same compound
+  gave 21.1 and 12.0 ppm/K there, and the loop needed a second round. For an
   electrical conductivity (no closed form) a range the estimate sat at the end of is widened up to the
   physical limits, then each other set is run once, then the person is asked. MPSim's interface and contact
   resistances act on the heat flow only, so a resistance asked for with other data is replaced, and the summary says
@@ -477,11 +478,11 @@ answer says so instead of suggesting a higher content.
 
 ## Installation
 
-**PC without internet.** Download `AIMPSim-0.3.11-offline-win64.zip` from the
+**PC without internet.** Download `AIMPSim-0.3.12-offline-win64.zip` from the
 [latest release](https://github.com/HyoseokByun-opt/AIMPSim/releases/latest): MPSim with the AI tab, the model and its
 server, the Python runtime, every wheel and openEMS. Unzip to a short path such as `C:\AIMPSim`, run
 `1_INSTALL_OFFLINE.bat`, then `2_RUN_LOCAL.bat`. For the larger model, unzip
-`AIMPSim-0.3.11-model-qwen3.5-4b-part1of2.zip` and `...part2of2.zip` into the same folder; the AI tab uses it from then on.
+`AIMPSim-0.3.12-model-qwen3.5-4b-part1of2.zip` and `...part2of2.zip` into the same folder; the AI tab uses it from then on.
 
 **PC with internet and conda.**
 

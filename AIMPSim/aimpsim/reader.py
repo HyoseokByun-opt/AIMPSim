@@ -47,7 +47,7 @@ MEAS_ANALYSIS = {"k": "thermal", "sigma": "electrical", "eps_r": "dielectric", "
 # an analysis the model chose needs a word of the sentence that points to it (a name, a property,
 # a purpose): one the sentence gives no reason for is asked, not run
 ANALYSIS_CUES = {
-    "thermal": r"열(?!\s*팽|\s*응력|\s*변형|\s*적\s*팽)|heat|therm|방열|냉각|cool|\btim\b|(?<![a-z])k(?![a-z])|w/m|전도|conduct|spread|갭\s*필러|gap\s*fill|패드|\bpad",
+    "thermal": r"열(?!\s*팽|\s*응력|\s*변형|\s*적\s*팽)|heat|therm(?!al[\s-]+(?:expan|stress|strain|deform|warp|mismatch))(?!o-?mech)|방열|냉각|cool|\btim\b|(?<![a-z])k(?![a-z])|w/m|전도|conduct|spread|갭\s*필러|gap\s*fill|패드|\bpad",
     "electrical": r"전기|전류|통하|도전|저항|conduct|current|resist|electr|ohm|s/m|페이스트|paste|퍼콜",
     "dielectric": r"유전|\bdk\b|\bdf\b|손실|loss|신호|5g|고주파|주파수|\brf\b|permittiv|dielectric|기판|substrate|capacit|커패시|high-?k|low-?k|ε",
     "magnetic": r"자기|자성|투자|magnet|permeab|인덕|inductor|μ|\bmu\b",

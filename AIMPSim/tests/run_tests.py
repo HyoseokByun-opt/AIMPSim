@@ -214,6 +214,13 @@ def test_reader_checks(lex, host):
                                                     {"material": "carbon_black", "percent": 20, "shape": "sphere", "size_um": 1}],
           "analyses": ["thermal", "elastic"], "task": "run"},
          lambda it, rep, r: sorted(fl(it)) == [("carbon_black", 5.0), ("gan", 20.0)], "swapped contents were kept"),
+        # "thermal expansion" is no request for the thermal conductivity (0.3.12, the sampled exhaustive test: the
+        # model added it)
+        ("cyanate ester with 40 wt% angular gallium nitride 1 um and 5 wt.% cubic Sn 20 um, thermal expansion and permittivity",
+         {"matrix": {"material": "cyanate_ester"}, "fillers": [{"material": "gan", "percent": 40, "size_um": 1},
+                                                              {"material": "sn", "percent": 5, "size_um": 20}],
+          "analyses": ["cte", "dielectric", "thermal"], "task": "run"},
+         lambda it, rep, r: sorted(it["analyses"]) == ["cte", "dielectric"], "thermal read into 'thermal expansion'"),
         # ... but a sentence that pairs them by order is the model's to read
         ("silica and alumina at 20 and 30 vol% respectively in epoxy, thermal conductivity",
          {"matrix": {"material": "epoxy"}, "fillers": [{"material": "silica", "percent": 20}, {"material": "alumina", "percent": 30}],
