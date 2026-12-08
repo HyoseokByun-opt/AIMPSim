@@ -86,6 +86,8 @@ def repository():
         shutil.copy2(os.path.join(ROOT, f), os.path.join(OUT, f))
     shutil.copy2(os.path.join(AI, "README.md"), os.path.join(OUT, "README.md"))
     n_app = MG.copytree(os.path.join(ROOT, "app"), os.path.join(OUT, "app"))
+    # the AMReX worker's source, as in MPSim's repository (its builds are not published)
+    MG.copytree(os.path.join(ROOT, "amr"), os.path.join(OUT, "amr"), skip_prefix=("build-", "_deps"))
     os.makedirs(os.path.join(OUT, "tools"))
     for f in MG.TOOLS + ["make_aimpsim.py", "make_github.py"]:
         shutil.copy2(os.path.join(ROOT, "tools", f), os.path.join(OUT, "tools", f))
