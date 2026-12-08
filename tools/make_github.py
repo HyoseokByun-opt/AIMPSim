@@ -1,11 +1,13 @@
 """Assemble the source repository in GitHub\\ - what is published on GitHub:
 the program, its installers and the documentation. No binaries (runtime,
-wheels, openEMS), no results (workspace), no local settings or caches.
+wheels, openEMS, the AMReX workers in app\bin), no results (workspace), no
+local settings or caches.
 
     python tools\\make_github.py
 
 Copied: the batch files, README.md, LICENSE, CITATION.cff, the environment
-and requirement files, app\\ (without caches), tools\\ (the offline-package
+and requirement files, app\\ (without caches), amr\\ (the AMReX worker's source,
+without its builds), tools\\ (the offline-package
 builders) and docs\\images\\ with only the images the README shows.
 The user guides are not part of the repository: their PDFs are attached to
 each release (tools\\make_release.py) and the offline package carries them
@@ -32,7 +34,8 @@ TOP = [f for f in sorted(os.listdir(ROOT))
        or (f.lower().endswith(".txt") and f.lower().startswith(("requirements", "constraints")))]
 TOOLS = ["build_offline.py", "check_imports.py", "make_download.py", "make_release.py"]
 # app/logs: the solver logs a run started from app/ writes (run_cli.py)
-SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints", "logs"}
+# app/bin: the AMReX workers and their runtime libraries (several hundred MB; the offline package carries them)
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints", "logs", "bin"}
 SKIP_FILES = {"settings.json", ".session_secret"}
 SKIP_EXT = (".pyc", ".pyo", ".nbi", ".nbc")
 TEXT_EXT = (".py", ".js", ".css", ".html", ".md", ".txt", ".bat", ".yml", ".json", ".csv", ".cff", "")
@@ -49,6 +52,7 @@ __pycache__/
 /runtime/
 /wheels/
 /tools/openEMS/
+/app/bin/
 /Download/
 /GitHub/
 /Release/
@@ -69,6 +73,7 @@ desktop.ini
 
 GITATTRIBUTES = """* text=auto
 *.bat text eol=crlf
+*.sh text eol=lf
 *.png binary
 *.pdf binary
 *.gz binary
@@ -86,10 +91,10 @@ HANGUL = re.compile("[\uac00-\ud7a3\u3131-\u318e]")
 HANGUL_OK = ()
 
 
-def copytree(src, dst):
+def copytree(src, dst, skip_prefix=()):
     n = 0
     for base, dirs, files in os.walk(src):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(tuple(skip_prefix))]
         rel = os.path.relpath(base, src)
         os.makedirs(os.path.join(dst, rel), exist_ok=True)
         for f in files:
@@ -140,6 +145,8 @@ def main():
     for f in TOP:
         shutil.copy2(os.path.join(ROOT, f), os.path.join(OUT, f))
     n_app = copytree(os.path.join(ROOT, "app"), os.path.join(OUT, "app"))
+    # the AMReX worker's source (its build folders, with AMReX fetched by CMake, stay here)
+    copytree(os.path.join(ROOT, "amr"), os.path.join(OUT, "amr"), skip_prefix=("build-", "_deps"))
     os.makedirs(os.path.join(OUT, "tools"))
     for f in TOOLS:
         shutil.copy2(os.path.join(ROOT, "tools", f), os.path.join(OUT, "tools", f))

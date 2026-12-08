@@ -291,8 +291,8 @@ def precheck(form, cal, asked, lang="en"):
 
 
 def _fem_thermal(form):
-    """Whether MPSim solves this case's thermal conductivity on the body-fitted tetrahedral FEM (its default since
-    5.12.0; voxels for what the mesh cannot carry, or when the case asks for them) with the particles a resin film
+    """Whether MPSim solves this case's thermal conductivity on the body-fitted tetrahedral FEM (its default from
+    5.12.0 to 5.14.0, a choice of the case since 5.15.0, where the finite volume is the default) with the particles a resin film
     apart - where the RVE comes out below the mean field. A conductive filler (metal, carbon) touches there as in a
     cured composite (MPSim 5.13.0, guide 8.10) and its network conducts above the mean field: not this case."""
     mp = _mp()

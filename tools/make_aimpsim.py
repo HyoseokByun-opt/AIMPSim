@@ -41,6 +41,16 @@ STORED = (".whl", ".zip", ".7z", ".gz", ".png", ".jpg", ".pdf", ".gguf")
 GITHUB_ASSET_MAX = 2 * 2**30           # GitHub: every file of a release under 2 GiB
 
 
+def is_gpu_file(rel):
+    """The files of the GPU worker in app/bin (its executable and the CUDA libraries, about 0.6 GB): the AI edition's
+    offline package, already near 2 GiB with its model, carries them in a GPU add-on of their own."""
+    r = rel.replace(os.sep, "/")
+    if not r.startswith("app/bin/"):
+        return False
+    f = r.rsplit("/", 1)[-1].lower()
+    return f == "mpsim_amr_cuda.exe" or f.startswith(("cufft", "curand", "cusparse", "nvjitlink", "cudart"))
+
+
 def version():
     with open(os.path.join(AI, "aimpsim", "__init__.py"), encoding="utf-8") as fh:
         return re.search(r'__version__\s*=\s*"([^"]+)"', fh.read()).group(1)
@@ -156,10 +166,14 @@ def release():
     zpath = os.path.join(REL, zname)
     top = "AIMPSim-" + v
     with zipfile.ZipFile(zpath + ".part", "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        gpu = []
         for base, dirs, files in os.walk(src):
             dirs.sort()
             for f in sorted(files):
                 p = os.path.join(base, f)
+                if is_gpu_file(os.path.relpath(p, src)):
+                    gpu.append(p)
+                    continue
                 z.write(p, f"{top}/" + os.path.relpath(p, src).replace(os.sep, "/"),
                         compress_type=zipfile.ZIP_STORED if f.lower().endswith(STORED) else zipfile.ZIP_DEFLATED)
         for base, dirs, files in os.walk(AI):
@@ -182,6 +196,18 @@ def release():
     if bad:
         sys.exit(f"{zname}: damaged entry {bad}")
     names = [zname] + model_addon(v, top)
+    if gpu:
+        # the GPU add-on: unzipped into the same folder it adds app\bin's GPU worker
+        gname = f"AIMPSim-{v}-gpu-win64.zip"
+        with zipfile.ZipFile(os.path.join(REL, gname), "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+            for p in gpu:
+                z.write(p, f"{top}/" + os.path.relpath(p, src).replace(os.sep, "/"))
+            third = os.path.join(src, "app", "bin", "THIRD_PARTY.md")
+            if os.path.exists(third):
+                z.write(third, f"{top}/app/bin/THIRD_PARTY.md")
+        if os.path.getsize(os.path.join(REL, gname)) >= GITHUB_ASSET_MAX:
+            sys.exit(f"{gname}: over 2 GiB")
+        names.append(gname)
     for lang in ("EN", "KO"):
         name = f"MPSim-User-Guide-{lang}.pdf"
         shutil.copy2(os.path.join(ROOT, "docs", f"USER_GUIDE_{lang}.pdf"), os.path.join(REL, name))
