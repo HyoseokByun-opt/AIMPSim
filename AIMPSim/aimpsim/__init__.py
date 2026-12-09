@@ -14,8 +14,8 @@ shows it as the AI tab (between Home and Material).
 """
 from __future__ import annotations
 
-__version__ = "0.3.14"
-MPSIM_MIN = "5.15.0"
+__version__ = "0.3.15"
+MPSIM_MIN = "5.16.0"
 
 
 def register(app, host):

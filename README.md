@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.14-8250df" alt="version 0.3.14">
-  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.15.0-0b62c4" alt="MPSim 5.15.0 inside"></a>
+  <img src="https://img.shields.io/badge/version-0.3.15-8250df" alt="version 0.3.15">
+  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.16.0-0b62c4" alt="MPSim 5.16.0 inside"></a>
   <img src="https://img.shields.io/badge/local%20model-Qwen3.5--2B%20%C2%B7%20offline-6e40c9" alt="local model Qwen3.5-2B, offline">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-555555" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/license-MIT-2da44e" alt="MIT licence">
@@ -269,8 +269,8 @@ a value to be met (1 W/m·K) ends at 0.993 W/m·K true.
   and an RVE of touching particles differ by 15-30 %, and that error does not overrule the request (silicone +
   alumina 40/50/60 vol% computed by the RVE at R_int 10⁻⁷ m²K/W: the model reaches it within 9 %, and R_int as asked
   finds 1.01·10⁻⁷ in one round, 362 s). Not, though, when the model already falls short of the data: on the
-  tetrahedral FEM (MPSim's default for the thermal conductivity from 5.12.0 to 5.14.0, a choice since 5.15.0) the resin films between touching
-  particles put the RVE below the mean field - 0.70-0.98 of it for the spheres of these examples at their true
+  tetrahedral FEM (MPSim's default for the thermal conductivity from 5.12.0 to 5.14.0, a choice since 5.15.0), and on the voxel solvers
+  from MPSim 5.16.0, the resin films between touching particles put the RVE below the mean field - 0.70-0.98 of it for the spheres of these examples at their true
   values - so the RVE would fall shorter still. Otherwise the set that fits best is pre-selected with the reason (a
   second unknown only for a clearly better fit), and the request's own stays a choice. A set with more unknowns
   than distinct measurements is said to be undetermined, not "out of reach". Platelets, fibres and boxes enter the
@@ -477,14 +477,14 @@ answer says so instead of suggesting a higher content.
 
 ## Installation
 
-**PC without internet.** Download `AIMPSim-0.3.14-offline-win64.zip` from the
+**PC without internet.** Download `AIMPSim-0.3.15-offline-win64.zip` from the
 [latest release](https://github.com/HyoseokByun-opt/AIMPSim/releases/latest): MPSim with the AI tab, the model and its
 server, the Python runtime, every wheel and openEMS. Unzip to a short path such as `C:\AIMPSim`, run
 `1_INSTALL_OFFLINE.bat`, then `2_RUN_LOCAL.bat`. For the larger model, unzip
-`AIMPSim-0.3.14-model-qwen3.5-4b-part1of2.zip` and `...part2of2.zip` into the same folder; the AI tab uses it from then on.
-With an NVIDIA GPU (compute capability 6.0 or newer, only its driver needed), unzip `AIMPSim-0.3.14-gpu-win64.zip` into the
-same folder too: the finite-volume conduction and FANS of MPSim 5.15.0 then run on the GPU, checked once against MPSim's
-own solvers before they are used. Without it everything is solved on the CPU with the same values.
+`AIMPSim-0.3.15-model-qwen3.5-4b-part1of2.zip` and `...part2of2.zip` into the same folder; the AI tab uses it from then on.
+With an NVIDIA GPU (compute capability 6.0 or newer, only its driver needed), unzip `AIMPSim-0.3.15-gpu-win64.zip` into the
+same folder too: the finite-volume conduction and FANS of MPSim 5.16.0 then run on the GPU, checked once against MPSim's
+own solvers before they are used; the structure generation runs on the GPU without it, through Taichi. Without it everything is solved on the CPU with the same values.
 
 **PC with internet and conda.**
 
