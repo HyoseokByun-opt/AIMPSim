@@ -27,7 +27,7 @@
   "description": "MPSim with an AI tab: simulation requests in words, read by a local language model and checked against the sentence.",
   "applicationCategory": "ScientificApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "0.3.14",
+  "softwareVersion": "0.3.15",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://hyoseokbyun-opt.github.io/AIMPSim/",
   "downloadUrl": "https://github.com/HyoseokByun-opt/AIMPSim/releases/latest",
@@ -190,8 +190,8 @@
       <a class="btn" href="https://github.com/HyoseokByun-opt/AIMPSim/blob/main/AIMPSim/docs/GUIDE_KO.md">Guide (Korean)</a>
       <a class="btn" href="https://github.com/HyoseokByun-opt/AIMPSim">Source code</a>
     </div>
-    <div class="meta"><b>Version 0.3.14</b> · MIT License · Windows 10 / 11 · works offline ·
-      MPSim 5.15.0 inside</div>
+    <div class="meta"><b>Version 0.3.15</b> · MIT License · Windows 10 / 11 · works offline ·
+      MPSim 5.16.0 inside</div>
     <figure class="banner shotframe">
       <img src="assets/ai_tab.png" width="1500" height="950" fetchpriority="high"
            alt="The AI tab of MPSim: a casual request with a correction, read into a summary of what will run, with the questions and their recommended answers">
@@ -285,7 +285,11 @@
           <li>Calibrations of CTE, permittivity, modulus and electrical conductivity; measurements written as lists
             (<span lang="ko">"40, 50, 60vol%에서 각각 0.9, 1.4, 2.3 W/mK"</span>)</li></ul></div>
         <div class="card"><span class="tag ai">MPSim inside</span><h3>The newest MPSim in every release</h3>
-          <ul><li>MPSim 5.15.0 inside: the voxel solvers by default again (the FEM one choice away, its mesh graded
+          <ul><li>MPSim 5.16.0 inside: the structure generation on an NVIDIA GPU (growth, energy minimisation and Monte-Carlo
+            moves, checked against the CPU code before use); touching particles separated by a resin film on the voxels as on the
+            FEM; a packing short of its loading packed again from fresh random starts, and a structure that still misses it
+            solved as built and stated</li>
+          <li>MPSim 5.15.0: the voxel solvers by default again (the FEM one choice away, its mesh graded
             where that saves); the finite volume and FANS on any NVIDIA GPU of compute capability 6.0 or newer through AMReX,
             checked against MPSim's own solvers before use, up to three solves sharing the GPU; large packings equilibrated on
             every core; grids rounded up to a multiple the solvers like</li>
@@ -411,12 +415,12 @@
       <h2>Download and install</h2>
       <div class="two">
         <div class="card"><h3>PC without internet</h3>
-          <p>Download <code>AIMPSim-0.3.14-offline-win64.zip</code> from the
+          <p>Download <code>AIMPSim-0.3.15-offline-win64.zip</code> from the
           <a href="https://github.com/HyoseokByun-opt/AIMPSim/releases/latest">latest release</a>: MPSim with the AI tab, the
           model and its server, the Python runtime, every wheel and openEMS. Unzip to a short path such as
           <code>C:\AIMPSim</code>, run <code>1_INSTALL_OFFLINE.bat</code>, then <code>2_RUN_LOCAL.bat</code>.</p>
           <p style="margin-top:8px">For the 4B model, unzip its two add-on parts into the same folder; the AI tab then uses it.
-          With an NVIDIA GPU, unzip <code>AIMPSim-0.3.14-gpu-win64.zip</code> there too (only the driver is needed).</p></div>
+          With an NVIDIA GPU, unzip <code>AIMPSim-0.3.15-gpu-win64.zip</code> there too (only the driver is needed).</p></div>
         <div class="card"><h3>PC with internet and conda</h3>
           <pre><code>git clone https://github.com/HyoseokByun-opt/AIMPSim.git C:\AIMPSim
 cd C:\AIMPSim
