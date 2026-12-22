@@ -35,7 +35,7 @@ TOP = [f for f in sorted(os.listdir(ROOT))
 TOOLS = ["build_offline.py", "check_imports.py", "make_download.py", "make_release.py"]
 # app/logs: the solver logs a run started from app/ writes (run_cli.py)
 # app/bin: the AMReX workers and their runtime libraries (several hundred MB; the offline package carries them)
-SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints", "logs", "bin"}
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".ipynb_checkpoints", "logs", "bin"}
 SKIP_FILES = {"settings.json", ".session_secret"}
 SKIP_EXT = (".pyc", ".pyo", ".nbi", ".nbc")
 TEXT_EXT = (".py", ".js", ".css", ".html", ".md", ".txt", ".bat", ".yml", ".json", ".csv", ".cff", "")
