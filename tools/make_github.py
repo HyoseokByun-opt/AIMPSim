@@ -8,7 +8,8 @@ local settings or caches.
 Copied: the batch files, README.md, LICENSE, CITATION.cff, the environment
 and requirement files, app\\ (without caches), amr\\ (the AMReX worker's source,
 without its builds), tools\\ (the offline-package
-builders) and docs\\images\\ with only the images the README shows.
+builders), docs\\*.md (features, examples, verification) and docs\\images\\ with only
+the images the README and these pages show.
 The user guides are not part of the repository: their PDFs are attached to
 each release (tools\\make_release.py) and the offline package carries them
 with the HTML version, while the chapter sources and figures stay in
@@ -150,14 +151,19 @@ def main():
     os.makedirs(os.path.join(OUT, "tools"))
     for f in TOOLS:
         shutil.copy2(os.path.join(ROOT, "tools", f), os.path.join(OUT, "tools", f))
-    # only the images the README shows; the guides go out with the releases
+    # only the images the README and the pages beside it show; the guides go out with the releases
     images = os.path.join(ROOT, "docs", "images")
-    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
-        used = sorted(set(re.findall(r"docs/images/([A-Za-z0-9_.-]+)", fh.read())))
+    os.makedirs(os.path.join(OUT, "docs", "images"))
+    text = ""
+    for f in ["README.md"] + ["docs/" + f for f in sorted(os.listdir(os.path.join(ROOT, "docs"))) if f.endswith(".md")]:
+        with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
+            text += fh.read()
+        if f != "README.md":
+            shutil.copy2(os.path.join(ROOT, f), os.path.join(OUT, f))
+    used = sorted(set(re.findall(r"\bimages/([A-Za-z0-9_.-]+)", text)))
     missing = [f for f in used if not os.path.exists(os.path.join(images, f))]
     if missing:
         sys.exit("README images missing: " + ", ".join(missing))
-    os.makedirs(os.path.join(OUT, "docs", "images"))
     for f in used:
         shutil.copy2(os.path.join(images, f), os.path.join(OUT, "docs", "images", f))
     with open(os.path.join(OUT, ".gitignore"), "w", encoding="utf-8", newline="\n") as fh:
@@ -177,7 +183,7 @@ def main():
             files += 1
             big.append((s, os.path.relpath(os.path.join(base, f), OUT)))
     big.sort(reverse=True)
-    print(f"GitHub: {files} files, {size / 2**20:.0f} MB ({n_app} in app, {len(used)} README images); "
+    print(f"GitHub: {files} files, {size / 2**20:.0f} MB ({n_app} in app, {len(used)} images); "
           f"largest: " + ", ".join(f"{p} {s / 2**20:.1f} MB" for s, p in big[:3]))
     print("scan: no local user path, no e-mail address, no Korean text")
 
