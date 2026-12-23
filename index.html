@@ -27,7 +27,7 @@
   "description": "MPSim with an AI tab: simulation requests in words, read by a local language model and checked against the sentence.",
   "applicationCategory": "ScientificApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "0.3.20",
+  "softwareVersion": "0.3.21",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://hyoseokbyun-opt.github.io/AIMPSim/",
   "downloadUrl": "https://github.com/HyoseokByun-opt/AIMPSim/releases/latest",
@@ -190,8 +190,8 @@
       <a class="btn" href="https://github.com/HyoseokByun-opt/AIMPSim/blob/main/AIMPSim/docs/GUIDE_KO.md">Guide (Korean)</a>
       <a class="btn" href="https://github.com/HyoseokByun-opt/AIMPSim">Source code</a>
     </div>
-    <div class="meta"><b>Version 0.3.20</b> · MIT License · Windows 10 / 11 · works offline ·
-      MPSim 5.18.0 inside</div>
+    <div class="meta"><b>Version 0.3.21</b> · MIT License · Windows 10 / 11 · works offline ·
+      MPSim 5.18.1 inside</div>
     <figure class="banner shotframe">
       <img src="assets/ai_tab.png" width="1500" height="950" fetchpriority="high"
            alt="The AI tab of MPSim: a casual request with a correction, read into a summary of what will run, with the questions and their recommended answers">
@@ -285,7 +285,9 @@
           <li>Calibrations of CTE, permittivity, modulus and electrical conductivity; measurements written as lists
             (<span lang="ko">"40, 50, 60vol%에서 각각 0.9, 1.4, 2.3 W/mK"</span>)</li></ul></div>
         <div class="card"><span class="tag ai">MPSim inside</span><h3>The newest MPSim in every release</h3>
-          <ul><li>MPSim 5.18.0 inside: nearly every analysis runs on every core and on an NVIDIA GPU, and the permeability is
+          <ul><li>MPSim 5.18.1 inside: the tetrahedral FEM converges where metal particles lie loose in an insulator (sintered pastes,
+            porous metals), and needs fewer iterations everywhere</li>
+          <li>MPSim 5.18.0: nearly every analysis runs on every core and on an NVIDIA GPU, and the permeability is
             right on large grids too (off by about 1 % at 96³ voxels before)</li>
           <li>MPSim 5.17.4: the finite volume runs on an NVIDIA GPU again (it stopped with an error
             in 5.17.2 and 5.17.3 where the GPU passed its check), now with the contact links of the conductive network</li>
@@ -428,12 +430,12 @@
       <h2>Download and install</h2>
       <div class="two">
         <div class="card"><h3>PC without internet</h3>
-          <p>Download <code>AIMPSim-0.3.20-offline-win64.zip</code> from the
+          <p>Download <code>AIMPSim-0.3.21-offline-win64.zip</code> from the
           <a href="https://github.com/HyoseokByun-opt/AIMPSim/releases/latest">latest release</a>: MPSim with the AI tab, the
           model and its server, the Python runtime, every wheel and openEMS. Unzip to a short path such as
           <code>C:\AIMPSim</code>, run <code>1_INSTALL_OFFLINE.bat</code>, then <code>2_RUN_LOCAL.bat</code>.</p>
           <p style="margin-top:8px">For the 4B model, unzip its two add-on parts into the same folder; the AI tab then uses it.
-          With an NVIDIA GPU, unzip <code>AIMPSim-0.3.20-gpu-win64.zip</code> there too (only the driver is needed).</p></div>
+          With an NVIDIA GPU, unzip <code>AIMPSim-0.3.21-gpu-win64.zip</code> there too (only the driver is needed).</p></div>
         <div class="card"><h3>PC with internet and conda</h3>
           <pre><code>git clone https://github.com/HyoseokByun-opt/AIMPSim.git C:\AIMPSim
 cd C:\AIMPSim
