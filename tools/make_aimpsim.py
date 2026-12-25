@@ -128,28 +128,8 @@ def bundled_model():
     return (os.path.dirname(b), os.path.join(md, ggufs[0])) if os.path.isfile(b) and len(ggufs) == 1 else (None, None)
 
 
-# the larger model as an add-on: its GGUF split in parts under 2 GiB (llama-gguf-split), each zipped
-# with its place in the package, so that unzipping them next to the package puts them in AIMPSim/llm/models
-ADDON = {"key": "qwen3.5-4b", "dir": os.path.join(os.path.dirname(ROOT), "LLM", "split4b"),
-         "license": os.path.join(os.path.dirname(ROOT), "LLM", "licenses", "LICENSE_Qwen_Qwen3.5-4B")}
-
-
-def model_addon(v, top):
-    if not os.path.isdir(ADDON["dir"]):
-        print("no add-on model (LLM/split4b)")
-        return []
-    parts = sorted(f for f in os.listdir(ADDON["dir"]) if f.endswith(".gguf"))
-    out = []
-    for i, f in enumerate(parts, 1):
-        name = f"AIMPSim-{v}-model-{ADDON['key']}-part{i}of{len(parts)}.zip"
-        with zipfile.ZipFile(os.path.join(REL, name), "w", zipfile.ZIP_STORED) as z:
-            z.write(os.path.join(ADDON["dir"], f), f"{top}/AIMPSim/llm/models/{f}")
-            if i == 1 and os.path.isfile(ADDON["license"]):
-                z.write(ADDON["license"], f"{top}/AIMPSim/llm/models/LICENSE-{ADDON['key']}")
-        if os.path.getsize(os.path.join(REL, name)) >= GITHUB_ASSET_MAX:
-            sys.exit(f"{name}: over 2 GiB")
-        out.append(name)
-    return out
+# The larger model (Qwen3.5-4B) is not packed again: its two zipped parts stay with release 0.3.22, where the
+# README and the project page link to them, and GET_AI_MODEL.bat --model qwen3.5-4b downloads it from its source.
 
 
 def release():
@@ -197,7 +177,7 @@ def release():
         bad = z.testzip()
     if bad:
         sys.exit(f"{zname}: damaged entry {bad}")
-    names = [zname] + model_addon(v, top)
+    names = [zname]
     if gpu:
         # the GPU add-on: unzipped into the same folder it adds app\bin's GPU worker
         gname = f"AIMPSim-{v}-gpu-win64.zip"

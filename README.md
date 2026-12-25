@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.22-8250df" alt="version 0.3.22">
-  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.18.2-0b62c4" alt="MPSim 5.18.2 inside"></a>
+  <img src="https://img.shields.io/badge/version-0.3.23-8250df" alt="version 0.3.23">
+  <a href="https://github.com/HyoseokByun-opt/MPSim"><img src="https://img.shields.io/badge/MPSim-5.19.0-0b62c4" alt="MPSim 5.19.0 inside"></a>
   <img src="https://img.shields.io/badge/local%20model-Qwen3.5--2B%20%C2%B7%20offline-6e40c9" alt="local model Qwen3.5-2B, offline">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-555555" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/license-MIT-2da44e" alt="MIT licence">
@@ -82,7 +82,7 @@ alone, as in 0.1.
 | Item | Examples | Rule |
 |---|---|---|
 | Matrix | 에폭시, 실리콘 수지, PI, BT 레진, epoxy, silicone | a resin word after it, or the polymer of the library; else the material without a content ("알루미늄에 SiC 50%") |
-| Fillers | 구형 알루미나, 판상 BN, 은 플레이크, glass fibre | every material of the MPSim library (68), by Korean and English names, formulae and common abbreviations |
+| Fillers | 구형 알루미나, 판상 BN, 은 플레이크, glass fibre | every material of the MPSim library (71), by Korean and English names, formulae and common abbreviations |
 | Content | 55%, 55 vol%, 55 부피%, 30 wt%, 30 중량%, 30 phr, 0.55, 0.55만큼, 오십오 퍼센트, 영점오오, 1/3, 삼분의 일, 절반, fifty five percent | see below |
 | Size | 5um, 5 µm, 5 마이크로, 5미크론, 오 마이크로, 500 nm, 입경 5, D50 5 | a number after a size word without a unit is taken in µm, and the summary says so |
 | Shape | 구형, 판상, 플레이크, 섬유, 불규칙, 파쇄, 큐브; spherical, flake, fibre, irregular | platelets as oblate spheroids (aspect 0.2, or 1/AR), fibres as cylinders (10 diameters, or AR), irregular grains as random polyhedra |
@@ -451,10 +451,10 @@ must end "out of reach", and the same study with a target it can reach must end 
 the stand-in; an optimum must be within 8 % of the range of the best point of a grid. The 37 requests hold 31 studies (6 optimisations), the 20 later ones 15 (4): every loop ended as it must. Ten targets were beyond the stand-in in their ranges and stopped as out of reach; given a target it could reach, the same ten studies ended with a checked recipe that holds on it. Nine designs first extended their content range downwards (a ceiling on CTE or permittivity met with little filler).
 
 **Run end to end** (MPSim 5.6.4, in a browser, MPSim's own runs at Fast, the bundled model, no browser errors). These
-runs solved the thermal conductivity on the voxels, MPSim's default again since 5.15.0. From 5.12.0 to 5.14.0 it was
-solved on the tetrahedral mesh fitted to the particles, which gives dense conductive fillers a lower conductivity (5 µm
-alumina at 60 vol% in silicone with R_int 10⁻⁷ m²K/W: 1.60 against 2.35 W/m·K on the voxels), so with that mesh chosen
-the conductivity targets below would take more filler. The loops themselves work the same way.
+runs solved the thermal conductivity on voxels that joined touching particles into one solid. Since MPSim 5.16.0 the resin
+film between them is solved as well, which gives dense conductive fillers a lower conductivity (5 µm alumina at 60 vol% in
+silicone with R_int 10⁻⁷ m²K/W: 2.35 W/m·K on those voxels, 1.60 on the mesh fitted to the particles), so the conductivity
+targets below would take more filler now. The loops themselves work the same way.
 
 | Request | What the loop did | Answer |
 |---|---|---|
@@ -477,12 +477,13 @@ answer says so instead of suggesting a higher content.
 
 ## Installation
 
-**PC without internet.** Download `AIMPSim-0.3.22-offline-win64.zip` from the
+**PC without internet.** Download `AIMPSim-0.3.23-offline-win64.zip` from the
 [latest release](https://github.com/HyoseokByun-opt/AIMPSim/releases/latest): MPSim with the AI tab, the model and its
 server, the Python runtime, every wheel and openEMS. Unzip to a short path such as `C:\AIMPSim`, run
-`1_INSTALL_OFFLINE.bat`, then `2_RUN_LOCAL.bat`. For the larger model, unzip
-`AIMPSim-0.3.22-model-qwen3.5-4b-part1of2.zip` and `...part2of2.zip` into the same folder; the AI tab uses it from then on.
-With an NVIDIA GPU (compute capability 6.0 or newer, only its driver needed), unzip `AIMPSim-0.3.22-gpu-win64.zip` into the
+`1_INSTALL_OFFLINE.bat`, then `2_RUN_LOCAL.bat`. For the larger model, unchanged since
+0.3.22, unzip the two model parts of [release 0.3.22](https://github.com/HyoseokByun-opt/AIMPSim/releases/tag/v0.3.22) and copy the
+files of their folder `AIMPSim\llm\models` into the same folder of this version; the AI tab uses it from then on.
+With an NVIDIA GPU (compute capability 6.0 or newer, only its driver needed), unzip `AIMPSim-0.3.23-gpu-win64.zip` into the
 same folder too: nearly every solve of MPSim then runs on the GPU, checked once against MPSim's
 own solvers before they are used; the structure generation runs on the GPU without it, through Taichi. Without it everything is solved on the CPU with the same values.
 
